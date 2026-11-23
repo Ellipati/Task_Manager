@@ -52,14 +52,14 @@ def create_task():
     tasks.append(Task(title=title, desc=desc, priority=priority))
     print("Task created.")
 
-def del_task():
+def delete_task():
     task = find_task()
     if task is None:
         return
     tasks.remove(task)
     print("Task deleted.")
 
-def comp_task():
+def complete_task():
     task = find_task()
     if task is None:
         return
@@ -76,7 +76,7 @@ def show_tasks():
     else:
         print("No tasks available.")
 
-def save_create():
+def initialize_save():
     data = {'id': 0, 'tasks': []}
     try:
         with open('save.json', 'x') as file:
@@ -84,7 +84,7 @@ def save_create():
     except FileExistsError:
         pass
 
-def save_read():
+def load_tasks_save():
     with open('save.json', 'r') as file:
         data = json.load(file)
         for saved_task in data['tasks']:
@@ -102,8 +102,8 @@ def save():
         json.dump(data, save_file, indent=4)
 
 def main():
-    save_create()
-    save_read()
+    initialize_save()
+    load_tasks_save()
     print("Welcome to TaskFlow!")
     print("\n1. View Tasks")
     print("2. Add task")
@@ -124,11 +124,11 @@ def main():
                 create_task()
                 save()
             if option == 3:
-                comp_task()
+                complete_task()
                 save()
 
             if option == 4:
-                del_task()
+                delete_task()
                 save()
             if option == 5:
                 save()
