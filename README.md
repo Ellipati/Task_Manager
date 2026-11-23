@@ -20,7 +20,7 @@ Each task has
 
 ### Invalid exceptions
 - Task titles cannot be empty.
-- An empty priority input will automatically be saved as **low**
+- An empty priority input will automatically be saved as **medium**
 
 ### Persistence
 The information of the program, including current tasks and the last highest id number are saved to a `.json` and will be remembered on the next initialization, allowing for tasks and id's to be remembered.
