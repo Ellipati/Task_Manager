@@ -95,6 +95,7 @@ def load_tasks_save():
 
             tasks.append(task)
         Task.id = data['id']
+
 def save():
     task_data = [task.__dict__ for task in tasks]
     data = {'id': Task.id, 'tasks': task_data}
