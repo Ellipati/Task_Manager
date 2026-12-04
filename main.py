@@ -1,6 +1,6 @@
 import json
 
-tasks = []
+
 class Task:
     id = 0
 
@@ -141,4 +141,5 @@ def main():
 
 
 if __name__ == '__main__':
+    tasks = []
     main()
